@@ -81,7 +81,7 @@
             btnLogout.TabIndex = 5;
             btnLogout.Text = "Выход";
             btnLogout.UseVisualStyleBackColor = false;
-            btnLogout.Click += btnLogout_Click_1;
+            btnLogout.Click += BtnLogout_Click;
             // 
             // dgvScooters
             // 
