@@ -1,17 +1,40 @@
-namespace KicksharingProject
+using KicksharingProject;
+
+internal static class Program
 {
-    internal static class Program
+    /// <summary>
+    ///  The main entry point for the application.
+    /// </summary>
+    [STAThread]
+    static void Main()
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
-        [STAThread]
-        static void Main()
+        bool exitProgram = false;
+
+        while (!exitProgram)
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
-            Application.Run();
+            using (var formLogin = new FormLogin())
+            {
+                if (formLogin.ShowDialog() == DialogResult.OK)
+                {
+                    using (var formScooters = new FormScooters(
+                        formLogin.CurrentUser,
+                        formLogin.isGuest))
+                    {
+                        if (formScooters.ShowDialog() == DialogResult.Cancel)
+                        {
+                            continue;
+                        }
+                        else
+                        {
+                            exitProgram = true;
+                        }
+                    }
+                }
+                else
+                {
+                    exitProgram = true;
+                }
+            }
         }
     }
 }
